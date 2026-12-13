@@ -229,3 +229,225 @@ function voiceDemo(){
 </body>
 </html>
 
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100b20">
+
+<title>GENZ AI</title>
+
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icon.svg">
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#100b20;
+ color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ text-align:center;
+ padding:30px 15px;
+ background:linear-gradient(135deg,#351064,#100b20);
+}
+.logo{
+ width:105px;
+ height:105px;
+ object-fit:contain;
+ border-radius:25px;
+ box-shadow:0 0 25px #a34dff;
+}
+header h1{
+ color:#d2a3ff;
+ font-size:30px;
+ margin:12px 0 5px;
+}
+header p{color:#cbb8df}
+main{max-width:750px;margin:auto;padding:18px}
+h2{color:#d2a3ff}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:12px;
+}
+.card{
+ background:#211638;
+ border:1px solid #49316b;
+ border-radius:16px;
+ padding:18px;
+ text-align:center;
+}
+.card h3{color:#d2a3ff}
+button{
+ background:#8b48dc;
+ color:white;
+ border:0;
+ border-radius:12px;
+ padding:13px;
+ font-weight:bold;
+ cursor:pointer;
+ width:100%;
+}
+textarea{
+ width:100%;
+ min-height:90px;
+ padding:13px;
+ border-radius:12px;
+ background:#160f27;
+ color:white;
+ border:1px solid #7651a0;
+}
+#reply{
+ white-space:pre-wrap;
+ line-height:1.5;
+ margin-top:12px;
+}
+footer{
+ text-align:center;
+ color:#bca9d0;
+ padding:25px;
+}
+@media(max-width:420px){
+ .grid{grid-template-columns:1fr 1fr}
+ .card{padding:12px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <img src="/icon.svg" class="logo" alt="GENZ AI Logo">
+ <h1>GENZ AI</h1>
+ <p>Your Future. Your Intelligence.</p>
+ <p>Karibu kwenye ulimwengu wa AI 💜</p>
+</header>
+
+<main>
+
+<h2>✨ Huduma Zetu</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>💬 Chat AI</h3>
+<p>Uliza maswali na pata majibu.</p>
+<button onclick="openChat()">Fungua Chat</button>
+</div>
+
+<div class="card">
+<h3>🎨 Image AI</h3>
+<p>Huduma ya kutengeneza picha.</p>
+<button onclick="demo('Image AI')">Fungua</button>
+</div>
+
+<div class="card">
+<h3>🎬 Video AI</h3>
+<p>Ubunifu wa video kwa AI.</p>
+<button onclick="demo('Video AI')">Fungua</button>
+</div>
+
+<div class="card">
+<h3>📖 AI Stories</h3>
+<p>Hadithi za katuni na uhalisia.</p>
+<button onclick="demo('AI Stories')">Fungua</button>
+</div>
+
+<div class="card">
+<h3>🎙️ Voice AI</h3>
+<p>Sikiliza maandishi kwa sauti.</p>
+<button onclick="voiceDemo()">Jaribu Sauti</button>
+</div>
+
+<div class="card">
+<h3>🛡️ Self-Defence AI</h3>
+<p>Ushauri wa usalama binafsi.</p>
+<button onclick="location.href='safety.html'">Fungua</button>
+</div>
+
+</div>
+
+<section class="card" id="chat" style="margin-top:22px">
+<h2>💬 Ongea na GENZ AI</h2>
+<textarea id="message" placeholder="Andika ujumbe wako hapa..."></textarea>
+<br><br>
+<button onclick="sendMessage()">Tuma Ujumbe</button>
+<div id="reply"></div>
+</section>
+
+<section class="card" style="margin-top:18px">
+<h2>👑 Kuhusu GENZ AI</h2>
+<p>GENZ AI ni jukwaa la huduma za akili bandia, ubunifu, elimu na usalama.</p>
+</section>
+
+</main>
+
+<footer>
+GENZ AI © 2026<br>
+Built for the Future 💜
+</footer>
+
+<script>
+function openChat(){
+ document.getElementById('chat').scrollIntoView({behavior:'smooth'});
+ document.getElementById('message').focus();
+}
+
+function demo(name){
+ alert(name+' bado inahitaji kuunganishwa na huduma yake ya AI.');
+}
+
+async function sendMessage(){
+ const input=document.getElementById('message');
+ const reply=document.getElementById('reply');
+ const message=input.value.trim();
+
+ if(!message){
+  reply.textContent='Andika ujumbe kwanza.';
+  return;
+ }
+
+ reply.textContent='GENZ AI inatafuta jibu...';
+
+ try{
+  const response=await fetch('/api/chat',{
+   method:'POST',
+   headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({message})
+  });
+
+  const data=await response.json();
+
+  if(!response.ok){
+   throw new Error(data.error||'Imeshindwa kupata jibu.');
+  }
+
+  reply.textContent=data.reply||'Hakuna jibu lililopatikana.';
+ }catch(error){
+  reply.textContent='Hitilafu: '+error.message;
+ }
+}
+
+function voiceDemo(){
+ if(!('speechSynthesis' in window)){
+  alert('Kifaa hiki hakitumii huduma ya sauti.');
+  return;
+ }
+
+ const speech=new SpeechSynthesisUtterance(
+  'Karibu kwenye GENZ AI. Mimi ni msaidizi wako.'
+ );
+
+ speech.lang='sw-TZ';
+ speechSynthesis.speak(speech);
+}
+</script>
+
+</body>
+</html>
+
