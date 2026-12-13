@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GENZ AI - Self Defence</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#100b20;color:white;
+ font-family:Arial,sans-serif;padding:20px;
+}
+.container{max-width:650px;margin:auto}
+h1{color:#c59aff;text-align:center}
+.card{
+ background:#211638;padding:18px;border-radius:18px;
+ margin:15px 0;border:1px solid #49316b;
+}
+button{
+ background:#8b48dc;color:white;border:0;
+ padding:13px;border-radius:12px;margin:5px;
+ font-weight:bold;cursor:pointer;
+}
+textarea{
+ width:100%;padding:14px;border-radius:12px;
+ background:#160f27;color:white;border:1px solid #7651a0;
+ min-height:100px;
+}
+#answer{white-space:pre-wrap;line-height:1.6}
+.small{color:#c9b9dc;font-size:13px}
+a{color:#d6aaff}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>🛡️ GENZ AI SAFETY</h1>
+<p style="text-align:center">Your Personal Safety Assistant</p>
+
+<div class="card">
+<h3>🚨 Emergency</h3>
+<p>Ikiwa uko kwenye hatari ya haraka, ondoka eneo hilo na tafuta sehemu salama yenye watu.</p>
+<a href="tel:112"><button>Call Emergency 112</button></a>
+<p class="small">Tumia namba ya dharura inayopatikana eneo lako.</p>
+</div>
+
+<div class="card">
+<h3>🛡️ Safety Assistant</h3>
+<p>Chagua lugha:</p>
+<button onclick="lang='sw'">Kiswahili</button>
+<button onclick="lang='en'">English</button>
+<p>Una hali gani au unahitaji ushauri gani?</p>
+<textarea id="question" placeholder="Andika swali lako hapa..."></textarea>
+<button onclick="getAdvice()">Pata Ushauri</button>
+<div id="answer"></div>
+</div>
+
+<div class="card">
+<h3>📚 Safety Topics</h3>
+<button onclick="showTopic('public')">Usalama mitaani</button>
+<button onclick="showTopic('online')">Usalama mtandaoni</button>
+<button onclick="showTopic('travel')">Usalama safarini</button>
+<button onclick="showTopic('threat')">Mtu anakutishia</button>
+<button onclick="showTopic('firstaid')">Huduma ya kwanza</button>
+</div>
+
+<div class="card">
+<h3>💜 GENZ AI</h3>
+<p>Jilinde. Kuwa makini. Tafuta msaada mapema.</p>
+<a href="index.html">← Rudi GENZ AI Home</a>
+</div>
+</div>
+
+<script>
+let lang='sw';
+
+const advice={
+sw:{
+public:"Tembea sehemu zenye mwanga na watu. Epuka njia za upweke. Mtu akikufuata, nenda sehemu yenye watu na omba msaada.",
+online:"Usishiriki password, OTP au taarifa zako binafsi. Tumia password imara na thibitisha akaunti zako kwa hatua mbili.",
+travel:"Mjulishe mtu unayemwamini safari yako. Hakikisha simu ina chaji na tumia usafiri unaoaminika.",
+threat:"Usibishane na mtu mwenye hasira. Weka umbali, tafuta njia ya kutoka na elekea sehemu salama. Piga simu ya dharura ikiwa kuna hatari.",
+firstaid:"Kwa jeraha kubwa, damu nyingi au kupoteza fahamu, piga huduma ya dharura mara moja. Usimpe mtu asiye na fahamu chakula au maji."
+},
+en:{
+public:"Walk in well-lit areas with other people. Avoid isolated routes. If followed, move to a populated place and ask for help.",
+online:"Never share passwords or OTP codes. Use strong passwords and two-factor authentication.",
+travel:"Tell someone you trust about your journey. Keep your phone charged and use trusted transport.",
+threat:"Avoid arguing with an aggressive person. Keep distance, find an exit and move to safety. Call emergency services if in danger.",
+firstaid:"For serious injuries, heavy bleeding or unconsciousness, contact emergency services immediately. Do not give food or water to an unconscious person."
+}
+};
+
+function showTopic(topic){
+ document.getElementById('answer').textContent=advice[lang][topic];
+}
+
+function getAdvice(){
+ const q=document.getElementById('question').value.toLowerCase();
+ let result;
+
+ if(!q.trim()){
+  result="Tafadhali andika swali lako kwanza.";
+ }else if(/attack|shambulia|pig|fight|silaha|weapon/.test(q)){
+  result="Usalama wako ni muhimu. Epuka mapambano, weka umbali, tafuta njia ya kutoka na omba msaada.";
+ }else if(/follow|fuata|tish|threat|hatari|danger/.test(q)){
+  result="Elekea sehemu yenye watu, usiende nyumbani ikiwa mtu anakufuata, na wasiliana na mtu unayemwamini au huduma za dharura.";
+ }else if(/online|mtandao|password|otp/.test(q)){
+  result=advice[lang].online;
+ }else{
+  result=lang==='sw'
+  ?"Kaa makini na mazingira yako, epuka hatari, tafuta sehemu salama na omba msaada kwa mtu unayemwamini. Huu ni mwongozo wa msingi, si huduma ya dharura."
+  :"Stay aware of your surroundings, avoid danger, move to safety and ask someone you trust for help. This is general guidance, not an emergency service.";
+ }
+ document.getElementById('answer').textContent=result;
+}
+</script>
+</body>
+</html>
