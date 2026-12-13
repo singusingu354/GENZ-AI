@@ -1,0 +1,19 @@
+
+{
+  "name": "GENZ AI",
+  "short_name": "GENZ AI",
+  "description": "Your Future. Your Intelligence.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#100b20",
+  "theme_color": "#100b20",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
